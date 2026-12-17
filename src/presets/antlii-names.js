@@ -1,0 +1,27 @@
+// Auto-generated from presetTypes in antlii var.js v0.30.2: preset var name to display name.
+export const ANTLII_VAR_NAMES = {
+  "digitalFutureASCII8": "ASCII8 Digital Future",
+  "blockyGrainASCII8": "ASCII8 Blocky Grain",
+  "gradientTextASCII8": "ASCII8 Gradient Text",
+  "camoTextureASCII8": "ASCII8 Camo Texture",
+  "blackLabelASCII16": "ASCII16 Black Label",
+  "randomWaveASCII16": "ASCII16 Random Wave",
+  "shadingFilterASCII16": "ASCII16 Shading Filter",
+  "retroGamingASCII20": "ASCII20 Retro Gaming",
+  "neonBasicHalftone": "Halftone Basic Neon",
+  "candyBasicHalftone": "Halftone Basic Candy",
+  "originalHalftoneCMYK": "Halftone CMYK Original",
+  "gradientHalftoneCMYK": "Halftone CMYK Gradient",
+  "popupHalftoneCMYK": "Halftone CMYK Pop-Up",
+  "roughGradientBayer2": "Bayer2 Rough Gradient",
+  "fineGrayscaleBayer4": "Bayer4 Fine Grayscale",
+  "fineOriginalBayer16": "Bayer16 Fine Original",
+  "fineCheckerMatrix": "Matrix Fine Checker",
+  "diagonalContrastMatrix": "Matrix Diagonal Contrast",
+  "gridGradientMatrix": "Matrix Grid Gradient",
+  "fineContrastNoise16": "Noise16 Fine Contrast",
+  "grainyRepetitiveNoise64": "Noise64 Grainy Repetitive",
+  "blueContrastNoise64": "Noise64 Blue Contrast",
+  "duotoneGradientNoise128": "Noise128 Duotone Gradient",
+  "roughOriginalNoise128": "Noise128 Rough Original"
+};

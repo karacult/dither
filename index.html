@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dither Studio: tile-based dither variations</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">▚ Dither Studio</div>
+      <div class="top-actions">
+        <button id="btn-add-photos" class="primary">+ Add photos</button>
+        <input type="file" id="file-photos" accept="image/png,image/jpeg,image/webp,image/*" multiple hidden />
+      </div>
+    </header>
+
+    <main>
+      <!-- Screen 1: upload -->
+      <section id="screen-upload" class="screen active">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload images">
+          <div class="dz-inner">
+            <div class="dz-icon">▞</div>
+            <h1>Drag photos here</h1>
+            <p>or click to choose one or more images: JPG, PNG, or WebP</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: source gallery, 5 per row -->
+      <section id="screen-gallery" class="screen">
+        <div class="screen-head">
+          <h2>Photos <span id="gallery-count" class="muted"></span></h2>
+          <span class="muted">Click a photo to see its generated variations</span>
+        </div>
+        <div id="gallery-grid" class="grid grid-5"></div>
+      </section>
+
+      <!-- Screen 3: variation tiles -->
+      <section id="screen-variations" class="screen">
+        <div class="screen-head wrap">
+          <button class="ghost" data-back="gallery">← Back</button>
+          <h2 id="var-title">Variations</h2>
+          <div class="toolbar">
+            <button id="btn-add5" class="primary">+5 random</button>
+            <button id="btn-mine">My presets</button>
+            <label class="color-btn" title="Base color used to generate palettes">
+              Color
+              <input type="color" id="base-color" value="#ff7b00" />
+            </label>
+            <button id="btn-color5">+5 color</button>
+            <label class="zoom-ctrl" title="Tile size">
+              Tiles
+              <input type="range" id="tile-zoom" min="150" max="420" step="10" value="230" />
+            </label>
+            <button id="btn-import">Import presets</button>
+            <input
+              type="file"
+              id="file-presets"
+              accept=".json,.js,application/json,text/javascript,application/javascript"
+              multiple
+              hidden
+            />
+          </div>
+        </div>
+        <div id="var-grid" class="grid grid-tiles"></div>
+      </section>
+
+      <!-- Screen 4: editor -->
+      <section id="screen-editor" class="screen">
+        <div class="editor-layout">
+          <div class="editor-stage">
+            <div class="editor-bar">
+              <button class="ghost" id="btn-editor-back">← Back to variations</button>
+              <span id="editor-title" class="muted"></span>
+              <span class="spacer"></span>
+              <button id="btn-save-preset">Save preset</button>
+              <button id="btn-export-json">Export JSON</button>
+              <button id="btn-download" class="primary">Download PNG</button>
+            </div>
+            <div class="zoom-bar">
+              <button id="zoom-out" class="ghost zoom-btn" title="Zoom out">−</button>
+              <input type="range" id="zoom-range" min="0.5" max="4" step="0.1" value="1" />
+              <button id="zoom-in" class="ghost zoom-btn" title="Zoom in">+</button>
+              <span id="zoom-label" class="zoom-label">Fit</span>
+              <span class="zoom-sep"></span>
+              <button id="zoom-fit" class="ghost">Fit</button>
+              <button id="zoom-100" class="ghost">100%</button>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="editor-canvas"></canvas>
+            </div>
+          </div>
+          <aside class="editor-panel">
+            <div id="palette-picker" class="palette-picker"></div>
+            <div id="tweakpane"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
